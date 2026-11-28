@@ -93,7 +93,11 @@
                             <td class="text-end">
                                 <?php if (userCanManageEvents()) : ?>
                                     <a class="btn btn-outline-primary btn-sm" href="index.php?controller=events&action=edit&id=<?= (int) $event['id'] ?>">Editar</a>
-                                    <a class="btn btn-outline-danger btn-sm" href="index.php?controller=events&action=destroy&id=<?= (int) $event['id'] ?>" onclick="return confirm('¿Deseas eliminar este evento?')">Eliminar</a>
+                                    <form method="post" action="index.php?controller=events&action=destroy" class="d-inline" onsubmit="return confirm('¿Deseas eliminar este evento?');">
+                                        <input type="hidden" name="id" value="<?= (int) $event['id'] ?>">
+                                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generateCsrfToken(), ENT_QUOTES, 'UTF-8') ?>">
+                                        <button class="btn btn-outline-danger btn-sm" type="submit">Eliminar</button>
+                                    </form>
                                 <?php else : ?>
                                     <span class="text-muted small">Solo visualización</span>
                                 <?php endif; ?>
