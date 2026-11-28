@@ -13,6 +13,10 @@ Este plan distingue el estado comprobado de las tareas propuestas. Una tarea sol
 - [x] Validación estricta del formato de fecha de evento.
 - [x] Documentación de arquitectura, seguridad y contribución.
 - [x] Workflow de sintaxis PHP en GitHub Actions.
+- [x] Pruebas de integración MySQL para modelos de usuarios y eventos.
+- [x] Workflow de integración con servicio MySQL en GitHub Actions.
+- [x] Dockerfile y Docker Compose para PHP/Apache y MySQL.
+- [x] Plantilla de entorno local y exclusión de secretos por Git.
 
 ## Próximas prioridades
 
@@ -24,7 +28,8 @@ Este plan distingue el estado comprobado de las tareas propuestas. Una tarea sol
 - [ ] Añadir cabeceras HTTP y configuración HTTPS para producción.
 
 ### Calidad
-- [ ] Añadir pruebas automatizadas para autenticación, usuarios y operaciones CRUD.
+- [ ] Ampliar pruebas automatizadas a controladores y flujos HTTP completos.
+- [ ] Incorporar PHPUnit para una estructura formal de suites de pruebas.
 - [ ] Incorporar formato y análisis estático (PHP_CodeSniffer / PHPStan).
 - [ ] Añadir fixtures o seeds explícitos para desarrollo y pruebas.
 - [ ] Definir migraciones de base de datos versionadas.
