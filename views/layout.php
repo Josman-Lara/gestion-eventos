@@ -80,7 +80,10 @@
             <a class="btn btn-outline-light btn-sm" href="index.php?controller=home&action=about">Acerca de</a>
             <?php if (!empty($_SESSION['user_id'] ?? null)) : ?>
                 <span class="navbar-text text-white me-2">Hola, <?= htmlspecialchars($_SESSION['user_name'] ?? 'Usuario') ?></span>
-                <a class="btn btn-outline-light btn-sm" href="index.php?controller=auth&action=logout">Cerrar sesión</a>
+                <form method="post" action="index.php?controller=auth&action=logout" class="d-inline">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generateCsrfToken(), ENT_QUOTES, 'UTF-8') ?>">
+                    <button class="btn btn-outline-light btn-sm" type="submit">Cerrar sesión</button>
+                </form>
             <?php else : ?>
                 <a class="btn btn-outline-light btn-sm" href="index.php?controller=auth&action=login">Iniciar sesión</a>
             <?php endif; ?>
