@@ -21,7 +21,8 @@ class EventController
             return 'La fecha del evento es obligatoria';
         }
 
-        if (strtotime($fecha) === false) {
+        $date = DateTime::createFromFormat('Y-m-d', $fecha);
+        if (!$date || $date->format('Y-m-d') !== $fecha) {
             return 'La fecha no tiene un formato válido';
         }
 
@@ -195,8 +196,14 @@ class EventController
             exit;
         }
 
-        $id = (int) ($_GET['id'] ?? 0);
-        if (Event::delete($id, (int) $_SESSION['user_id'], getUserRole())) {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !validateCsrfToken($_POST['csrf_token'] ?? null)) {
+            setFlash('Solicitud de eliminación no válida.');
+            header('Location: index.php?controller=events');
+            exit;
+        }
+
+        $id = (int) ($_POST['id'] ?? 0);
+        if ($id > 0 && Event::delete($id, (int) $_SESSION['user_id'], getUserRole())) {
             setFlash('Evento eliminado correctamente');
         } else {
             setFlash('No se pudo eliminar el evento');
