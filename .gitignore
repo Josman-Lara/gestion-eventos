@@ -1,16 +1,23 @@
-# Environment and local secrets
+# Local credentials and environment
 .env
 .env.*
 !.env.example
+/config/database.local.php
+
+# Dependencies and generated files
+/vendor/
+/node_modules/
+/storage/logs/
+/cache/
 
 # Temporary diagnostics and local test scripts
 temp_*.php
 
-# Editor and operating-system files
+# Editors and operating systems
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 
-# Logs and runtime artifacts
+# Logs
 *.log
