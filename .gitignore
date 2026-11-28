@@ -1,0 +1,16 @@
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Temporary diagnostics and local test scripts
+temp_*.php
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and runtime artifacts
+*.log
