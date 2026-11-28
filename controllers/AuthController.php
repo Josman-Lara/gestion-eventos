@@ -8,8 +8,8 @@ class AuthController
     {
         $nombre = trim($data['nombre'] ?? '');
         $email = strtolower(trim($data['email'] ?? ''));
-        $password = trim($data['password'] ?? '');
-        $confirm = trim($data['confirm_password'] ?? '');
+        $password = $data['password'] ?? '';
+        $confirm = $data['confirm_password'] ?? '';
 
         if ($nombre === '' || $email === '' || $password === '' || $confirm === '') {
             return 'Todos los campos son obligatorios';
@@ -23,7 +23,7 @@ class AuthController
             return 'Ingresa un correo electrónico válido';
         }
 
-        if (strlen($password) < 6) {
+        if (strlen($password) < 8) {
             return 'La contraseña debe tener al menos 6 caracteres';
         }
 
@@ -76,6 +76,7 @@ class AuthController
 
     private function handleSuccessfulLogin(array $user): never
     {
+        session_regenerate_id(true);
         $this->clearLoginAttempts();
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['user_name'] = $user['nombre'];
@@ -128,7 +129,7 @@ class AuthController
             }
 
             $email = strtolower(trim($_POST['email'] ?? ''));
-            $password = trim($_POST['password'] ?? '');
+            $password = $_POST['password'] ?? '';
 
             if ($email === '' || $password === '') {
                 $this->handleLoginError('Ingresa tu correo y contraseña');
@@ -190,6 +191,23 @@ class AuthController
 
     public function logout(): void
     {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !validateCsrfToken($_POST['csrf_token'] ?? null)) {
+            http_response_code(403);
+            exit('Solicitud de cierre de sesión no válida.');
+        }
+
+        $_SESSION = [];
+        $cookieParameters = session_get_cookie_params();
+        setcookie(
+            session_name(),
+            '',
+            time() - 42000,
+            $cookieParameters['path'],
+            $cookieParameters['domain'],
+            $cookieParameters['secure'],
+            $cookieParameters['httponly']
+        );
+
         session_destroy();
         header('Location: index.php?controller=auth&action=login');
         exit;
