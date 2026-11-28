@@ -8,7 +8,8 @@
 
 [Arquitectura](docs/ARCHITECTURE.md) · [Instalación](#instalación-local) · [Seguridad](SECURITY.md) · [Hoja de ruta](docs/ROADMAP.md)
 
-[![PHP syntax](https://github.com/Josman-Lara/gestion-eventos/actions/workflows/php-lint.yml/badge.svg)](https://github.com/Josman-Lara/gestion-eventos/actions/workflows/php-lint.yml)
+[![PHP syntax](https://github.com/Josman-Lara/gestion-eventos/actions/workflows/php-lint.yml/badge.svg)
+[![MySQL integration](https://github.com/Josman-Lara/gestion-eventos/actions/workflows/php-integration.yml/badge.svg)](https://github.com/Josman-Lara/gestion-eventos/actions/workflows/php-integration.yml)](https://github.com/Josman-Lara/gestion-eventos/actions/workflows/php-lint.yml)
 ![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-In%20Development-0B84F3)
@@ -44,8 +45,14 @@ Consulta docs/ARCHITECTURE.md para ver el diagrama de flujo y las responsabilida
 
 ```text
 gestion-eventos/
-├── .github/workflows/php-lint.yml
+├── .github/workflows/
+│   ├── php-lint.yml
+│   └── php-integration.yml
 ├── assets/banner.svg
+├── Dockerfile
+├── docker-compose.yml
+├── .env.example
+├── .dockerignore
 ├── config/
 │   ├── database.php
 │   ├── database.local.example.php
@@ -112,11 +119,34 @@ WHERE email = 'tu-correo@example.com';
 
 No otorgues este rol a cuentas que no controles.
 
+## Ejecutar con Docker
+
+Requisitos: Docker Desktop con Docker Compose.
+
+1. Copia el archivo de ejemplo como archivo local de entorno:
+   - Windows PowerShell: `Copy-Item .env.example .env`
+   - Linux / macOS: `cp .env.example .env`
+2. Edita `.env` y cambia las contraseñas de ejemplo por valores locales propios.
+3. Construye e inicia los servicios:
+
+   ```bash
+   docker compose up --build -d
+   ```
+
+4. Abre `http://localhost:8080`.
+5. Para ver los registros: `docker compose logs -f web`.
+6. Para detener los contenedores: `docker compose down`.
+
+Los datos de MySQL permanecen en el volumen `mysql_data`. Para borrar también la base de datos local y empezar desde cero, ejecuta `docker compose down -v`; esta operación elimina los datos persistidos.
+
 ## Calidad automatizada
 
-El workflow PHP Syntax se ejecuta en cada push y pull request a main. Revisa la sintaxis de los archivos PHP con php -l.
+Hay dos workflows en GitHub Actions:
 
-Este control no es una suite de pruebas funcionales y no valida la configuración de base de datos, la autorización ni la seguridad completa.
+- **PHP Syntax:** comprueba la sintaxis de todos los archivos PHP mediante `php -l`.
+- **PHP integration tests:** inicia MySQL 8.4, carga `config/schema.sql` y ejecuta `tests/integration.php` contra los modelos de usuarios y eventos.
+
+Las pruebas de integración cubren creación de usuarios, hash de contraseñas, lectura por ID/correo, operaciones de eventos, aislamiento por organizador, acceso administrativo, búsquedas y estadísticas. No son pruebas HTTP de extremo a extremo y no sustituyen una auditoría de seguridad.
 
 ## Documentación
 
@@ -124,6 +154,7 @@ Este control no es una suite de pruebas funcionales y no valida la configuració
 - Hoja de ruta: docs/ROADMAP.md
 - Contribución: CONTRIBUTING.md
 - Seguridad: SECURITY.md
+- Pruebas de integración: tests/integration.php
 
 ## Estado
 
