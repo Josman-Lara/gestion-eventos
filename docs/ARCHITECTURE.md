@@ -66,6 +66,30 @@ Los intentos fallidos se limitan actualmente mediante datos de sesión. Esto no 
 
 La relación eventos.user_id → usuarios.id utiliza una clave foránea con eliminación en cascada.
 
+~~~mermaid
+erDiagram
+    USUARIOS ||--o{ EVENTOS : crea
+    USUARIOS {
+        int id PK
+        varchar nombre
+        varchar email UK
+        varchar password
+        varchar rol
+        timestamp created_at
+    }
+    EVENTOS {
+        int id PK
+        int user_id FK
+        varchar nombre
+        text descripcion
+        date fecha_evento
+        varchar lugar
+        int capacidad
+        varchar estado
+        timestamp created_at
+    }
+~~~
+
 ## Decisiones y límites
 
 - La aplicación utiliza una estructura MVC ligera propia, no un framework MVC completo.
